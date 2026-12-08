@@ -1,267 +1,253 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-bs-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TechCore — Компьютерная техника и IT-решения</title>
-    <!-- Bootstrap 5 CSS -->
+    <title>CYBERFORGE — Кастомные ПК и топовое железо</title>
     <link href="https://jsdelivr.net" rel="stylesheet">
-    <!-- Bootstrap Icons -->
     <link href="https://jsdelivr.net" rel="stylesheet">
-    <!-- Google Fonts -->
     <link href="https://googleapis.com" rel="stylesheet">
     
     <style>
         :root {
-            --primary-color: #2563eb;
-            --dark-bg: #111827;
-            --light-bg: #f8fafc;
-            --text-muted: #64748b;
+            --accent: #00f0ff;
+            --accent-hover: #00c4d1;
+            --bg-dark: #090b10;
+            --bg-card: #11151f;
+            --border-color: rgba(255, 255, 255, 0.08);
         }
+
         body {
-            font-family: 'Open Sans', sans-serif;
-            color: #1e293b;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: #e2e8f0;
             overflow-x: hidden;
         }
-        h1, h2, h3, h4, h5, h6, .navbar-brand {
-            font-family: 'Montserrat', sans-serif;
+
+        h1, h2, h3, h4, .brand-font {
+            font-family: 'Chakra Petch', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
-        
+
         /* Navbar */
         .navbar {
-            background-color: rgba(17, 24, 39, 0.95);
-            backdrop-filter: blur(10px);
-            padding: 15px 0;
+            background: rgba(9, 11, 16, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 16px 0;
         }
         .navbar-brand {
-            font-weight: 800;
-            letter-spacing: 1px;
-            font-size: 1.5rem;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #fff !important;
+        }
+        .navbar-brand span {
+            color: var(--accent);
         }
         .nav-link {
-            font-weight: 600;
+            font-weight: 500;
             font-size: 0.9rem;
-            text-transform: uppercase;
-            margin: 0 10px;
-            color: #e2e8f0 !important;
-            transition: color 0.3s;
+            color: #94a3b8 !important;
+            transition: 0.25s;
+            margin: 0 8px;
         }
         .nav-link:hover {
-            color: var(--primary-color) !important;
+            color: var(--accent) !important;
         }
 
-        /* Hero Slider */
-        .carousel-item {
-            height: 85vh;
-            min-height: 550px;
-            background-size: cover;
-            background-position: center;
-            position: relative;
-        }
-        .carousel-item::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to right, rgba(17, 24, 39, 0.85), rgba(17, 24, 39, 0.4));
-        }
-        .carousel-caption {
-            bottom: auto;
-            top: 50%;
-            transform: translateY(-50%);
-            text-align: left;
-            max-width: 700px;
-        }
-        .carousel-caption h1 {
-            font-size: 3.5rem;
-            font-weight: 800;
-            line-height: 1.2;
-        }
-
-        /* Section Spacing */
-        section {
-            padding: 90px 0;
-        }
-        .section-title {
+        /* Buttons */
+        .btn-cyber {
+            background-color: var(--accent);
+            color: #000;
             font-weight: 700;
-            margin-bottom: 15px;
-        }
-
-        /* 3 Core Cards */
-        .plan-card {
             border: none;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
-            transition: transform 0.3s ease;
+            border-radius: 6px;
+            padding: 12px 28px;
+            transition: 0.3s;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.25);
         }
-        .plan-card:hover {
-            transform: translateY(-8px);
-        }
-        .plan-card img {
-            height: 230px;
-            object-fit: cover;
-        }
-
-        /* Numbered Features */
-        .num-badge {
-            font-size: 2.5rem;
-            font-weight: 800;
-            color: var(--primary-color);
-            opacity: 0.25;
-            line-height: 1;
-            margin-bottom: 10px;
+        .btn-cyber:hover {
+            background-color: var(--accent-hover);
+            color: #000;
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.5);
+            transform: translateY(-2px);
         }
 
-        /* Portfolio / Catalog Filter */
-        .filter-btn {
-            border: none;
-            background: transparent;
-            font-weight: 600;
-            color: var(--text-muted);
-            padding: 8px 20px;
-            margin: 0 5px;
-            border-radius: 30px;
-            transition: all 0.3s;
+        /* Hero */
+        .hero-section {
+            padding: 160px 0 110px;
+            background: radial-gradient(circle at 80% 30%, rgba(0, 240, 255, 0.12), transparent 50%),
+                        linear-gradient(to bottom, #090b10, #0d111a);
+            border-bottom: 1px solid var(--border-color);
         }
-        .filter-btn.active, .filter-btn:hover {
-            background-color: var(--primary-color);
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 4.2rem);
+            font-weight: 700;
+            line-height: 1.1;
             color: #fff;
         }
-        .product-card {
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
+        .hero-title span {
+            color: var(--accent);
+            text-shadow: 0 0 25px rgba(0, 240, 255, 0.35);
+        }
+        .hero-img {
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Cards */
+        .cyber-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            transition: all 0.3s ease;
             overflow: hidden;
-            transition: all 0.3s;
         }
-        .product-card:hover {
-            box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+        .cyber-card:hover {
+            border-color: rgba(0, 240, 255, 0.4);
+            transform: translateY(-6px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
         }
-        .product-card img {
+        .cyber-card img {
             height: 220px;
             width: 100%;
             object-fit: cover;
         }
 
-        /* Team */
-        .team-card img {
-            height: 320px;
-            width: 100%;
-            object-fit: cover;
-            border-radius: 10px;
+        /* Stats strip */
+        .stat-box {
+            border-left: 3px solid var(--accent);
+            padding-left: 16px;
         }
 
-        /* Testimonials */
-        .testimonial-box {
-            background: #fff;
-            padding: 35px;
-            border-radius: 12px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-            height: 100%;
+        /* Configurator */
+        .config-select {
+            background-color: #090b10;
+            border: 1px solid var(--border-color);
+            color: #fff;
+            padding: 12px;
+            border-radius: 8px;
         }
-        .testimonial-avatar {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            object-fit: cover;
+        .config-select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 0.25rem rgba(0, 240, 255, 0.15);
+            background-color: #090b10;
+            color: #fff;
         }
 
-        /* Footer */
+        /* Filter pills */
+        .filter-pill {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: #94a3b8;
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: 0.25s;
+        }
+        .filter-pill.active, .filter-pill:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: rgba(0, 240, 255, 0.08);
+        }
+
         footer {
-            background-color: var(--dark-bg);
-            color: #94a3b8;
-            padding-top: 70px;
-        }
-        footer h5 {
-            color: #fff;
-            font-weight: 700;
-            margin-bottom: 20px;
-        }
-        footer a {
-            color: #94a3b8;
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-        footer a:hover {
-            color: #fff;
-        }
-        .footer-bottom {
-            border-top: 1px solid #1e293b;
-            padding: 25px 0;
-            margin-top: 50px;
+            background: #06070a;
+            border-top: 1px solid var(--border-color);
+            padding: 60px 0 30px;
         }
     </style>
 </head>
 <body>
 
     <!-- Навигация -->
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <nav class="navbar navbar-expand-lg fixed-top">
         <div class="container">
-            <a class="navbar-brand text-white" href="#"><i class="bi bi-cpu-fill text-primary me-2"></i>TECHCORE</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <a class="navbar-brand brand-font" href="#">CYBER<span>FORGE</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
                 <span class="navbar-toggler-icon"></span>
             </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="#home">Главная</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#directions">Направления</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#catalog">Каталог</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#team">Команда</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#why-us">Преимущества</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#contacts">Контакты</a></li>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="#builds">Готовые ПК</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#configurator">Конфигуратор</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#hardware">Комплектующие</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#advantages">Сервис</a></li>
                 </ul>
+                <button class="btn btn-outline-info position-relative" data-bs-toggle="modal" data-bs-target="#cartModal">
+                    <i class="bi bi-bag-fill me-1"></i> Корзина
+                    <span id="cart-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-info text-dark">0</span>
+                </button>
             </div>
         </div>
     </nav>
 
-    <!-- Главный слайдер -->
-    <div id="home" class="carousel slide" data-bs-ride="carousel">
-        <div class="carousel-inner">
-            <div class="carousel-item active" style="background-image: url('https://unsplash.com');">
-                <div class="container h-100 position-relative">
-                    <div class="carousel-caption">
-                        <span class="badge bg-primary mb-3 px-3 py-2">НОВОЕ ПОКОЛЕНИЕ ЖЕЛЕЗА</span>
-                        <h1 class="text-white mb-3">Собери свой идеальный ПК</h1>
-                        <p class="lead text-light mb-4">Мощные игровые станции, рабочие компьютеры для рендеринга и серверное оборудование с официальной гарантией.</p>
-                        <a href="#catalog" class="btn btn-primary btn-lg px-4 me-2">Перейти в каталог</a>
-                        <a href="#contacts" class="btn btn-outline-light btn-lg px-4">Консультация</a>
-                    </div>
-                </div>
-            </div>
-            <div class="carousel-item" style="background-image: url('https://unsplash.com');">
-                <div class="container h-100 position-relative">
-                    <div class="carousel-caption">
-                        <span class="badge bg-primary mb-3 px-3 py-2">КОРПОРАТИВНЫЙ СЕКТОР</span>
-                        <h1 class="text-white mb-3">Оснащение офисов под ключ</h1>
-                        <p class="lead text-light mb-4">Поставка ноутбуков, моноблоков, сетевого оборудования и периферии для бизнеса любого масштаба.</p>
-                        <a href="#directions" class="btn btn-primary btn-lg px-4">Узнать больше</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <button class="carousel-control-prev" type="button" data-bs-target="#home" data-bs-slide="prev">
-            <span class="carousel-control-prev-icon"></span>
-        </button>
-        <button class="carousel-control-next" type="button" data-bs-target="#home" data-bs-slide="next">
-            <span class="carousel-control-next-icon"></span>
-        </button>
-    </div>
-
-    <!-- 3 Ключевых направления (аналог Market Strategies / Competitive Analysis / Financial Factors) -->
-    <section id="directions" class="bg-light">
+    <!-- Первый экран -->
+    <section class="hero-section">
         <div class="container">
-            <div class="row g-4">
-                <div class="col-md-4">
-                    <div class="card plan-card h-100">
-                        <img src="https://unsplash.com" class="card-img-top" alt="Кастомные сборки">
-                        <div class="card-body p-4">
-                            <h4 class="fw-bold">Кастомные сборки ПК</h4>
-                            <p class="text-muted">Индивидуальный подбор комплектующих, профессиональный кабель-менеджмент и стресс-тестирование перед выдачей.</p>
-                            <a href="#catalog" class="text-primary fw-bold text-decoration-none">Подробнее <i class="bi bi-arrow-right"></i></a>
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <div class="d-inline-block px-3 py-1 mb-3 rounded-pill border border-info text-info small fw-bold">
+                        RTX 50-SERIES & RYZEN 9000 УЖЕ В НАЛИЧИИ
+                    </div>
+                    <h1 class="hero-title mb-4">МАКСИМАЛЬНЫЙ FPS БЕЗ <span>КОМПРОМИССОВ</span></h1>
+                    <p class="text-secondary fs-5 mb-4">Инженерная сборка игровых компьютеров и рабочих станций. Кастомное водяное охлаждение, разгон с проверкой стабильности и гарантия 3 года.</p>
+                    <div class="d-flex flex-wrap gap-3 mb-5">
+                        <a href="#builds" class="btn btn-cyber">Выбрать сборку</a>
+                        <a href="#configurator" class="btn btn-outline-light px-4 py-3 fw-semibold">Собрать свой ПК</a>
+                    </div>
+                    <div class="row g-4 pt-2">
+                        <div class="col-4">
+                            <div class="stat-box">
+                                <h4 class="fw-bold text-white mb-0">24 ч</h4>
+                                <small class="text-secondary">Стресс-тест</small>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="stat-box">
+                                <h4 class="fw-bold text-white mb-0">3 года</h4>
+                                <small class="text-secondary">Гарантии</small>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="stat-box">
+                                <h4 class="fw-bold text-white mb-0">2 дня</h4>
+                                <small class="text-secondary">Сборка с нуля</small>
+                            </div>
                         </div>
                     </div>
                 </div>
-                <div class="col-md-4">
-                    <div class="card plan-card h-100">
+                <div class="col-lg-6">
+                    <img src="https://unsplash.com" class="img-fluid hero-img" alt="Кастомный игровой ПК">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Каталог с фильтрацией -->
+    <section id="builds" class="py-5 my-4">
+        <div class="container">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-5 gap-3">
+                <div>
+                    <h2 class="display-6 fw-bold text-white mb-1">Каталог решений</h2>
+                    <p class="text-secondary mb-0">Сбалансированные конфигурации и топовое железо</p>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    <button class="filter-pill active" data-filter="all">Все</button>
+                    <button class="filter-pill" data-filter="pc">Сборки ПК</button>
+                    <button class="filter-pill" data-filter="gpu">Видеокарты</button>
+                    <button class="filter-pill" data-filter="laptop">Ноутбуки</button>
+                </div>
+            </div>
+
+            <div class="row g-4" id="products-list">
+                <!-- Товар 1 -->
+                <div class="col-md-6 col-lg-4 product-item" data-cat="pc">
+                    <div class="cyber-card h-100 d-flex flex-column">
+                        <img src="https://unsplash.com" alt="Valkyrie Pro">
+
 
 
 
