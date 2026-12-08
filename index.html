@@ -76,7 +76,6 @@
       border: none;
       font-weight: bold;
       cursor: pointer;
-      transition: background-color 0.2s ease;
     }
 
     .search-form button:hover {
@@ -99,7 +98,7 @@
       color: #8f8f8f;
       font-weight: bold;
       font-size: 12px;
-      transition: background-color 0.2s ease, color 0.2s ease;
+      transition: 0.2s;
     }
 
     .main-nav a.active,
@@ -154,6 +153,8 @@
       background: #f3f3f3;
       border: 1px solid var(--border-color);
       border-top: none;
+      position: relative;
+      z-index: 5;
     }
 
     .tab {
@@ -165,11 +166,11 @@
       gap: 10px;
       cursor: pointer;
       user-select: none;
-      transition: background-color 0.2s ease, color 0.2s ease;
+      transition: 0.2s;
     }
 
     .tab:hover:not(.active) {
-      background-color: #eaeaea;
+      background-color: #e5e5e5;
     }
 
     .tab span {
@@ -184,6 +185,7 @@
 
     .tab.active {
       color: var(--accent-color);
+      background: #ffffff;
     }
 
     .tab.active span {
@@ -303,7 +305,7 @@
       display: grid;
       place-items: center;
       color: #b5b5b5;
-      transition: color 0.2s ease, transform 0.2s ease;
+      transition: 0.2s;
     }
 
     .client-logo:hover {
@@ -379,11 +381,6 @@
       display: grid;
       place-items: center;
       text-decoration: none;
-      transition: opacity 0.2s ease;
-    }
-
-    .soc-box:hover {
-      opacity: 0.85;
     }
 
     .footer-brand {
@@ -428,22 +425,22 @@
         <span class="logo-square"></span>
         <span class="logo-text">whitesquare</span>
       </div>
-      <form class="search-form">
-        <input type="text" placeholder="Search">
+      <form class="search-form" onsubmit="handleSearch(event)">
+        <input type="text" id="searchInput" placeholder="Search">
         <button type="submit">GO</button>
       </form>
     </header>
 
     <!-- Главное меню -->
     <nav class="main-nav">
-      <a href="#" class="active">HOME</a>
-      <a href="#">ABOUT US</a>
-      <a href="#">SERVICES</a>
-      <a href="#">PARTNERS</a>
-      <a href="#">CUSTOMERS</a>
-      <a href="#">PROJECTS</a>
-      <a href="#">CAREERS</a>
-      <a href="#">CONTACT</a>
+      <a href="#" class="active" onclick="setNav(event, this)">HOME</a>
+      <a href="#" onclick="setNav(event, this)">ABOUT US</a>
+      <a href="#" onclick="setNav(event, this)">SERVICES</a>
+      <a href="#" onclick="setNav(event, this)">PARTNERS</a>
+      <a href="#" onclick="setNav(event, this)">CUSTOMERS</a>
+      <a href="#" onclick="setNav(event, this)">PROJECTS</a>
+      <a href="#" onclick="setNav(event, this)">CAREERS</a>
+      <a href="#" onclick="setNav(event, this)">CONTACT</a>
     </nav>
 
     <!-- Главный баннер -->
@@ -464,18 +461,13 @@
         </svg>
 
         <div class="hero-content">
-          <h1>FUSCE VITAE NIBH QUIS DIAM FERMENTUM</h1>
-          <p>Etiam adipiscing ultricies commodo.</p>
+          <h1 id="bannerTitle">FUSCE VITAE NIBH QUIS DIAM FERMENTUM</h1>
+          <p id="bannerSubtitle">Etiam adipiscing ultricies commodo.</p>
         </div>
       </div>
 
       <div class="hero-tabs">
-        <div class="tab active"><span>1</span> LOREM IPSUM DOLOP</div>
-        <div class="tab"><span>2</span> ULTRICIES PELLENTESQUE</div>
-        <div class="tab"><span>3</span> ALIQUAM IPSUM</div>
-        <div class="tab"><span>4</span> NULLAM SED MAURIS UT</div>
-      </div>
-    </section>
+        <div class="tab active" onclick="changeSlide(0, this)"><span>1</span> LOREM IPSUM DOLOP</div>
 
 
 
