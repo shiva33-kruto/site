@@ -1,7 +1,7 @@
 :root {
   --accent-color: #29c5e6;
   --bg-page: #f8f8f8;
-  --bg-banner: #e2e2e2;
+  --bg-banner: #333333;
   --bg-footer: #7e7e7e;
   --text-main: #666666;
   --text-dark: #333333;
@@ -23,7 +23,6 @@ body {
   border-top: 5px solid var(--bg-footer);
 }
 
-/* Основной контейнер по центру */
 .wrapper {
   max-width: 960px;
   margin: 0 auto;
@@ -71,9 +70,14 @@ body {
   border: none;
   font-weight: bold;
   cursor: pointer;
+  transition: background-color 0.2s ease;
 }
 
-/* --- Навигация (8 равных колонок) --- */
+.search-form button:hover {
+  background: #1eb0cf;
+}
+
+/* --- Навигация --- */
 .main-nav {
   display: grid;
   grid-template-columns: repeat(8, 1fr);
@@ -89,6 +93,7 @@ body {
   color: #8f8f8f;
   font-weight: bold;
   font-size: 12px;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .main-nav a.active,
@@ -103,21 +108,28 @@ body {
 }
 
 .hero-banner {
-  background: var(--bg-banner);
-  padding: 45px 40px;
+  background-color: var(--bg-banner);
+  background-size: cover;
+  background-position: center;
+  padding: 55px 40px;
   min-height: 240px;
+  transition: background-image 0.3s ease;
 }
 
 .hero-banner h1 {
   font-size: 32px;
   font-weight: normal;
-  color: #5a5a5a;
+  color: #ffffff;
   margin-bottom: 5px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  transition: opacity 0.2s ease;
 }
 
 .hero-banner p {
   font-size: 18px;
-  color: #999999;
+  color: #e0e0e0;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  transition: opacity 0.2s ease;
 }
 
 .hero-tabs {
@@ -136,6 +148,11 @@ body {
   align-items: center;
   gap: 10px;
   cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.tab:hover:not(.active) {
+  background-color: #eaeaea;
 }
 
 .tab span {
@@ -174,6 +191,24 @@ body {
   display: inline-block;
 }
 
+/* --- Картинки --- */
+.card-img {
+  object-fit: cover;
+  border: 1px solid #ccc;
+  padding: 2px;
+  background: #fff;
+}
+
+.card-img.large {
+  width: 140px;
+  height: 140px;
+}
+
+.card-img.small {
+  width: 42px;
+  height: 42px;
+}
+
 /* --- Сетка на 2 колонки --- */
 .grid-row-2 {
   display: grid;
@@ -186,16 +221,6 @@ body {
   display: grid;
   grid-template-columns: 140px 1fr;
   gap: 20px;
-}
-
-.img-placeholder {
-  background: var(--bg-banner);
-  border: 1px solid #ccc;
-}
-
-.img-placeholder.large {
-  width: 140px;
-  height: 140px;
 }
 
 .read-more {
@@ -234,11 +259,6 @@ cite {
   gap: 12px;
 }
 
-.img-placeholder.small {
-  width: 42px;
-  height: 42px;
-}
-
 .team-item h4 {
   font-size: 11px;
   color: var(--text-dark);
@@ -249,7 +269,7 @@ cite {
   line-height: 1.3;
 }
 
-/* --- Блок клиентов (7 колонок) --- */
+/* --- Блок клиентов --- */
 .clients {
   margin-bottom: 45px;
 }
@@ -263,15 +283,30 @@ cite {
 
 .client-logo {
   height: 60px;
-  background: #eaeaea;
   display: grid;
   place-items: center;
-  color: #999;
-  font-weight: bold;
-  border-radius: 4px;
+  color: #b5b5b5;
+  transition: color 0.2s ease, transform 0.2s ease;
 }
 
-/* --- Подвал (4 колонки) --- */
+.client-logo:hover {
+  color: var(--accent-color);
+  transform: translateY(-2px);
+}
+
+.client-logo.text-brand {
+  display: flex;
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: -0.5px;
+}
+
+.client-logo.text-brand span {
+  font-weight: normal;
+  color: #cccccc;
+}
+
+/* --- Подвал --- */
 .footer {
   background: var(--bg-footer);
   color: #dbdbdb;
@@ -310,6 +345,10 @@ cite {
   text-decoration: none;
 }
 
+.sitemap-links a:hover {
+  text-decoration: underline;
+}
+
 .socials {
   display: flex;
   gap: 8px;
@@ -322,7 +361,12 @@ cite {
   color: #fff;
   display: grid;
   place-items: center;
-  font-weight: bold;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.soc-box:hover {
+  opacity: 0.85;
 }
 
 .footer-brand {
@@ -338,7 +382,7 @@ cite {
   margin-bottom: 5px;
 }
 
-/* --- Адаптивность для экранов поменьше --- */
+/* --- Адаптивность --- */
 @media (max-width: 768px) {
   .main-nav {
     grid-template-columns: repeat(4, 1fr);
@@ -356,3 +400,4 @@ cite {
     align-items: flex-start;
     text-align: left;
   }
+}
