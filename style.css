@@ -356,18 +356,3 @@ cite {
     align-items: flex-start;
     text-align: left;
   }
-}
-.hero-banner h1,
-.hero-banner p {
-  transition: opacity 0.2s ease;
-}
-
-.tab,
-.main-nav a,
-.search-form button {
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.tab:hover:not(.active) {
-  background-color: #eaeaea;
-}
