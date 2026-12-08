@@ -1,1 +1,460 @@
+/* Базовый сброс и шрифты */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f4f4;
+  color: #666;
+  line-height: 1.5;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Основной центрирующий контейнер */
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+/* ================= HEADER ================= */
+header {
+  padding-top: 25px;
+}
+
+.header-top {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  font-size: 28px;
+  color: #666;
+  letter-spacing: -0.5px;
+}
+
+.logo-square {
+  width: 24px;
+  height: 24px;
+  border: 3px solid #29c5e6;
+  margin-right: 10px;
+  position: relative;
+}
+
+.logo-square::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background-color: #29c5e6;
+  bottom: -6px;
+  right: -6px;
+}
+
+.search-form {
+  display: grid;
+  grid-template-columns: 180px 45px;
+}
+
+.search-form input {
+  padding: 8px 10px;
+  border: 1px solid #e0e0e0;
+  background: #fff;
+  font-size: 13px;
+  outline: none;
+}
+
+.search-form button {
+  background-color: #29c5e6;
+  color: #fff;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.search-form button:hover {
+  background-color: #20a8c5;
+}
+
+/* Навигация на Grid */
+nav ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  background-color: #ececec;
+  border-top: 1px solid #e0e0e0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+nav li a {
+  display: block;
+  text-align: center;
+  padding: 12px 5px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #888;
+  text-transform: uppercase;
+  transition: 0.2s;
+}
+
+nav li.active a,
+nav li a:hover {
+  background-color: #29c5e6;
+  color: #fff;
+}
+
+/* ================= HERO BANNER ================= */
+.hero {
+  margin-top: 25px;
+  background-color: #e2e2e2;
+}
+
+.hero-banner {
+  height: 280px;
+  padding: 45px;
+  background: linear-gradient(135deg, #dcdcdc 0%, #c8c8c8 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero-banner h1 {
+  font-size: 36px;
+  font-weight: 300;
+  color: #555;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.hero-banner p {
+  font-size: 18px;
+  font-weight: 300;
+  color: #888;
+}
+
+/* Вкладки под баннером (4 колонки) */
+.hero-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background-color: #f3f3f3;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.tab-item {
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: #888;
+  cursor: pointer;
+}
+
+.tab-num {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 24px;
+  height: 24px;
+  background-color: #8f8f8f;
+  color: #fff;
+  margin-right: 12px;
+  font-size: 12px;
+}
+
+.tab-item.active {
+  color: #29c5e6;
+}
+
+.tab-item.active .tab-num {
+  background-color: #29c5e6;
+}
+
+/* ================= MAIN CONTENT ================= */
+main {
+  padding: 35px 0;
+}
+
+/* Общий стиль заголовков секций */
+.section-title {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #777;
+  margin-bottom: 18px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #e5e5e5,
+    #e5e5e5 2px,
+    transparent 2px,
+    transparent 6px
+  );
+}
+
+.section-title span {
+  background-color: #f4f4f4;
+  padding-right: 10px;
+  display: flex;
+  align-items: center;
+}
+
+.section-title span::before {
+  content: '';
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  background-color: #29c5e6;
+  margin-right: 8px;
+}
+
+/* Верхний ряд: 2 равные колонки */
+.row-two-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-bottom: 35px;
+}
+
+/* Вложенная сетка внутри карточки (картинка + текст) */
+.card-horizontal {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 20px;
+}
+
+.placeholder-img {
+  width: 100%;
+  height: 140px;
+  background-color: #d8d8d8;
+  border: 1px solid #fff;
+  outline: 1px solid #ccc;
+}
+
+.card-text p {
+  font-size: 13px;
+  margin-bottom: 12px;
+  color: #777;
+}
+
+.card-text blockquote {
+  font-style: italic;
+  font-size: 13px;
+  margin-bottom: 12px;
+  color: #777;
+}
+
+.read-more {
+  font-size: 12px;
+  text-decoration: underline;
+  color: #555;
+}
+
+.author {
+  font-size: 12px;
+  color: #555;
+}
+
+/* Средний ряд: 3 равные колонки */
+.row-three-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  margin-bottom: 35px;
+}
+
+.col-block p {
+  font-size: 13px;
+  margin-bottom: 12px;
+  color: #777;
+}
+
+/* Список команды (вложенный Grid) */
+.team-list {
+  display: grid;
+  gap: 12px;
+}
+
+.team-member {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.team-avatar {
+  width: 42px;
+  height: 42px;
+  background-color: #d8d8d8;
+  border: 1px solid #fff;
+  outline: 1px solid #ccc;
+}
+
+.team-info h4 {
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #555;
+  margin-bottom: 2px;
+}
+
+.team-info p {
+  font-size: 11px;
+  line-height: 1.3;
+  margin: 0;
+}
+
+/* Ряд клиентов: 7 колонок */
+.clients-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 15px;
+  align-items: center;
+  text-align: center;
+  padding-top: 10px;
+}
+
+.client-logo {
+  height: 60px;
+  background-color: #e6e6e6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: bold;
+  color: #999;
+  border-radius: 4px;
+}
+
+/* ================= FOOTER ================= */
+footer {
+  background-color: #7e7e7e;
+  color: #dcdcdc;
+  padding: 25px 0;
+  font-size: 12px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1.2fr 1.3fr 1.5fr;
+  gap: 25px;
+}
+
+footer h3 {
+  font-size: 13px;
+  text-transform: uppercase;
+  color: #fff;
+  border-bottom: 1px solid #919191;
+  padding-bottom: 5px;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.tweet-date {
+  display: inline-block;
+  font-size: 11px;
+  text-decoration: underline;
+  margin-bottom: 5px;
+  color: #ccc;
+}
+
+/* Карта сайта в 2 колонки на Grid */
+.sitemap-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 15px;
+}
+
+.sitemap-grid a:hover {
+  text-decoration: underline;
+  color: #fff;
+}
+
+/* Соцсети на Grid */
+.social-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 30px);
+  gap: 8px;
+}
+
+.social-icon {
+  width: 30px;
+  height: 30px;
+  background-color: #555;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 13px;
+  border-radius: 2px;
+}
+
+.social-icon.tw { background: #55acee; }
+.social-icon.fb { background: #3b5998; }
+.social-icon.gp { background: #dd4b39; }
+.social-icon.vm { background: #1ab7ea; }
+.social-icon.yt { background: #bb0000; }
+.social-icon.fl { background: #ff0084; }
+.social-icon.ig { background: #517fa4; }
+.social-icon.rs { background: #ff6600; }
+
+.footer-brand {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.footer-brand .logo {
+  color: #fff;
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.footer-brand .logo-square {
+  border-color: #fff;
+}
+
+.footer-brand .logo-square::after {
+  background-color: #fff;
+}
+
+.copyright {
+  font-size: 11px;
+  color: #ccc;
+}
+
+/* ================= АДАПТИВНОСТЬ ================= */
+@media (max-width: 768px) {
+  nav ul {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .hero-tabs,
+  .row-two-cols,
+  .row-three-cols,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .clients-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .footer-brand {
+    align-items: flex-start;
+    text-align: left;
+  }
+}
 
