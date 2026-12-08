@@ -35,10 +35,28 @@
 
     <!-- Главный баннер -->
     <section class="hero">
-      <div class="hero-banner" style="background-image: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('https://picsum.photos');">
-        <h1>FUSCE VITAE NIBH QUIS DIAM FERMENTUM</h1>
-        <p>Etiam adipiscing ultricies commodo.</p>
+      <div class="hero-banner">
+        <!-- Встроенная векторная иллюстрация для баннера -->
+        <svg class="banner-bg" viewBox="0 0 960 300" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1e3c72"/>
+              <stop offset="100%" stop-color="#2a5298"/>
+            </linearGradient>
+          </defs>
+          <rect width="960" height="300" fill="url(#skyGrad)"/>
+          <circle cx="780" cy="85" r="45" fill="#29c5e6" opacity="0.8"/>
+          <polygon points="0,300 260,110 520,300" fill="#162b52"/>
+          <polygon points="340,300 620,80 960,300" fill="#0f1f3d"/>
+          <polygon points="600,300 820,140 960,260 960,300" fill="#1b3461"/>
+        </svg>
+
+        <div class="hero-content">
+          <h1>FUSCE VITAE NIBH QUIS DIAM FERMENTUM</h1>
+          <p>Etiam adipiscing ultricies commodo.</p>
+        </div>
       </div>
+
       <div class="hero-tabs">
         <div class="tab active"><span>1</span> LOREM IPSUM DOLOP</div>
         <div class="tab"><span>2</span> ULTRICIES PELLENTESQUE</div>
@@ -52,7 +70,16 @@
       <article class="card">
         <h2 class="section-title">ABOUT WHITESQUARE</h2>
         <div class="card-body">
-          <img src="https://picsum.photos" alt="О компании" class="card-img large">
+          <!-- Картинка: Офис / Графики -->
+          <svg class="card-img large" viewBox="0 0 140 140">
+            <rect width="140" height="140" fill="#eef6f8"/>
+            <rect x="20" y="30" width="100" height="75" rx="4" fill="#ffffff" stroke="#29c5e6" stroke-width="2"/>
+            <rect x="35" y="70" width="14" height="25" fill="#29c5e6"/>
+            <rect x="63" y="55" width="14" height="40" fill="#1e3c72"/>
+            <rect x="91" y="42" width="14" height="53" fill="#29c5e6"/>
+            <line x1="20" y1="115" x2="120" y2="115" stroke="#b0c4de" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+
           <div class="text-content">
             <p>In ultricies pellentesque massa a porta. Aliquam ipsum enim, hendrerit ut porta nec, ullamcorper et nulla. In eget mi dui, sit amet scelerisque nunc. Aenean augue arcu, convallis ac vulputate vitae, mollis non lectus.</p>
             <a href="#" class="read-more">Read more</a>
@@ -63,7 +90,19 @@
       <article class="card">
         <h2 class="section-title">A WORD FROM OUR CEO</h2>
         <div class="card-body">
-          <img src="https://picsum.photos" alt="Фото директора" class="card-img large">
+          <!-- Картинка: Портрет директора -->
+          <svg class="card-img large" viewBox="0 0 140 140">
+            <rect width="140" height="140" fill="#2c3e50"/>
+            <!-- Пиджак и рубашка -->
+            <path d="M25 140 C25 100, 115 100, 115 140 Z" fill="#1a252f"/>
+            <polygon points="70,102 58,140 82,140" fill="#ffffff"/>
+            <polygon points="70,105 66,135 70,140 74,135" fill="#29c5e6"/>
+            <!-- Голова -->
+            <circle cx="70" cy="62" r="24" fill="#f1c27d"/>
+            <!-- Волосы -->
+            <path d="M46 58 C46 32, 94 32, 94 58 C94 46, 80 42, 70 42 C58 42, 46 46, 46 58 Z" fill="#3b2f2f"/>
+          </svg>
+
           <div class="text-content">
             <blockquote>“In ultricies pellentesque massa a porta. Aliquam ipsum enim, hendrerit ut porta nec, ullamcorper et nulla. In eget mi dui, sit amet scelerisque nunc. Aenean augue arcu, convallis ac vulputate vitae, mollis non lectus.”</blockquote>
             <cite>Yane Naumoski, CEO</cite>
@@ -84,21 +123,38 @@
         <h2 class="section-title">OUR TEAMS</h2>
         <div class="team-list">
           <div class="team-item">
-            <img src="https://picsum.photos" alt="Участник 1" class="card-img small">
+            <!-- Аватар 1 -->
+            <svg class="card-img small" viewBox="0 0 42 42">
+              <rect width="42" height="42" fill="#e67e22"/>
+              <circle cx="21" cy="16" r="7" fill="#fde3a7"/>
+              <path d="M8 42 C8 28, 34 28, 34 42 Z" fill="#2c3e50"/>
+            </svg>
             <div>
               <h4>LOREM IPSUM</h4>
               <p>In ultricies pellentesque massa a porta. Aliquam ipsum enim, hendrerit ut porta nec.</p>
             </div>
           </div>
+
           <div class="team-item">
-            <img src="https://picsum.photos" alt="Участник 2" class="card-img small">
+            <!-- Аватар 2 -->
+            <svg class="card-img small" viewBox="0 0 42 42">
+              <rect width="42" height="42" fill="#16a085"/>
+              <circle cx="21" cy="16" r="7" fill="#f5cba7"/>
+              <path d="M8 42 C8 28, 34 28, 34 42 Z" fill="#34495e"/>
+            </svg>
             <div>
               <h4>LOREM IPSUM</h4>
               <p>In ultricies pellentesque massa a porta. Aliquam ipsum enim, hendrerit ut porta nec.</p>
             </div>
           </div>
+
           <div class="team-item">
-            <img src="https://picsum.photos" alt="Участник 3" class="card-img small">
+            <!-- Аватар 3 -->
+            <svg class="card-img small" viewBox="0 0 42 42">
+              <rect width="42" height="42" fill="#8e44ad"/>
+              <circle cx="21" cy="16" r="7" fill="#fad7a0"/>
+              <path d="M8 42 C8 28, 34 28, 34 42 Z" fill="#1f2d3d"/>
+            </svg>
             <div>
               <h4>LOREM IPSUM</h4>
               <p>In ultricies pellentesque massa a porta. Aliquam ipsum enim, hendrerit ut porta nec.</p>
@@ -114,7 +170,7 @@
       </article>
     </section>
 
-    <!-- Блок клиентов с SVG-логотипами -->
+    <!-- Блок клиентов -->
     <section class="clients">
       <h2 class="section-title">OUR CLIENTS</h2>
       <div class="clients-grid">
@@ -166,28 +222,4 @@
         <h3>SOCIAL NETWORKS</h3>
         <div class="socials">
           <a href="#" class="soc-box" title="Twitter">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
-          </a>
-          <a href="#" class="soc-box" title="Facebook">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-          </a>
-          <a href="#" class="soc-box" title="YouTube">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33zM9.75 15.02l5.75-3.27-5.75-3.27v6.54z"/></svg>
-          </a>
-        </div>
-      </div>
-
-      <div class="footer-col footer-brand">
-        <div class="logo light">
-          <span class="logo-square"></span>
-          <span class="logo-text">whitesquare</span>
-        </div>
-        <p class="copyright">Copyright © 2012 Whitesquare.</p>
-      </div>
-    </div>
-  </footer>
-
-  <script src="script.js"></script>
-</body>
-</html>
 
