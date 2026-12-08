@@ -1,3 +1,202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Whitesquare — CSS Grid</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ШАПКА САЙТА -->
+  <header class="container">
+    <div class="header-top">
+      <a href="#" class="logo">
+        <span class="logo-square"></span>whitesquare
+      </a>
+      <form class="search-form">
+        <input type="text" placeholder="Search">
+        <button type="submit">GO</button>
+      </form>
+    </div>
+
+    <nav>
+      <ul>
+        <li class="active"><a href="#">Home</a></li>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Services</a></li>
+        <li><a href="#">Partners</a></li>
+        <li><a href="#">Customers</a></li>
+        <li><a href="#">Projects</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ГЛАВНЫЙ БАННЕР -->
+  <section class="container">
+    <div class="hero">
+      <div class="hero-banner">
+        <h1>Fusce vitae nibh quis diam fermentum</h1>
+        <p>Etiam adipiscing ultricies commodo.</p>
+      </div>
+      <div class="hero-tabs">
+        <div class="tab-item active">
+          <span class="tab-num">1</span> LOREM IPSUM DOLOP
+        </div>
+        <div class="tab-item">
+          <span class="tab-num">2</span> ULTRICIES PELLENTESQUE
+        </div>
+        <div class="tab-item">
+          <span class="tab-num">3</span> ALIQUAM IPSUM
+        </div>
+        <div class="tab-item">
+          <span class="tab-num">4</span> NULLAM SED MAURIS UT
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ОСНОВНОЙ КОНТЕНТ -->
+  <main class="container">
+
+    <!-- Верхний ряд (2 колонки) -->
+    <div class="row-two-cols">
+      <article>
+        <h2 class="section-title"><span>About Whitesquare</span></h2>
+        <div class="card-horizontal">
+          <!-- Встроенная SVG-картинка (Офисное здание) -->
+          <img class="card-img" src="data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='140' height='140' viewBox='0 0 140 140'><rect width='140' height='140' fill='%232c3e50'/><rect x='25' y='30' width='40' height='110' fill='%2334495e'/><rect x='75' y='50' width='40' height='90' fill='%231abc9c'/><rect x='33' y='40' width='8' height='12' fill='%23ecf0f1'/><rect x='49' y='40' width='8' height='12' fill='%23ecf0f1'/><rect x='33' y='60' width='8' height='12' fill='%23ecf0f1'/><rect x='49' y='60' width='8' height='12' fill='%23ecf0f1'/><rect x='83' y='60' width='8' height='12' fill='%23ffffff'/><rect x='99' y='60' width='8' height='12' fill='%23ffffff'/></svg>" alt="About Whitesquare">
+          <div class="card-text">
+            <p>In ultricies pellentesque massa a porta. Aliquam ipsum enim, hendrerit ut porta nec, ullamcorper et nulla. In eget mi dui, sit amet scelerisque nunc. Aenean augue arcu, convallis ac vulputate vitae, mollis non lectus.</p>
+            <a href="#" class="read-more">Read more</a>
+          </div>
+        </div>
+      </article>
+
+      <article>
+        <h2 class="section-title"><span>A Word From Our CEO</span></h2>
+        <div class="card-horizontal">
+          <!-- Встроенная SVG-картинка (Портрет CEO) -->
+          <img class="card-img" src="data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='140' height='140' viewBox='0 0 140 140'><rect width='140' height='140' fill='%233498db'/><circle cx='70' cy='52' r='24' fill='%23f5cba7'/><path d='M30 140 C30 95, 110 95, 110 140 Z' fill='%232c3e50'/><polygon points='70,95 62,115 70,135 78,115' fill='%23e74c3c'/></svg>" alt="Yane Naumoski, CEO">
+          <div class="card-text">
+            <blockquote>“In ultricies pellentesque massa a porta. Aliquam ipsum enim, hendrerit ut porta nec, ullamcorper et nulla. In eget mi dui, sit amet scelerisque nunc. Aenean augue arcu, convallis ac vulputate vitae.”</blockquote>
+            <div class="author">Yane Naumoski, CEO</div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Средний ряд (3 колонки) -->
+    <div class="row-three-cols">
+      <article class="col-block">
+        <h2 class="section-title"><span>Services</span></h2>
+        <p>In ultricies pellentesque massa a porta. Aliquam ipsum enim, hendrerit ut porta nec, ullamcorper et nulla. In eget mi dui, sit amet scelerisque nunc. Aenean augue arcu, convallis ac vulputate vitae, mollis non lectus. Donec hendrerit lacus ac massa ornare hendrerit sagittis lacus tempor.</p>
+        <a href="#" class="read-more">Read more</a>
+      </article>
+
+      <article class="col-block">
+        <h2 class="section-title"><span>Our Teams</span></h2>
+        <div class="team-list">
+          <div class="team-member">
+            <img class="team-avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='42' height='42' viewBox='0 0 42 42'><rect width='42' height='42' fill='%2329c5e6'/><circle cx='21' cy='15' r='7' fill='%23fff'/><path d='M8 42 C8 28, 34 28, 34 42 Z' fill='%23fff'/></svg>" alt="Member 1">
+            <div class="team-info">
+              <h4>Lorem Ipsum</h4>
+              <p>In ultricies pellentesque massa a porta. Aliquam ipsum enim, hendrerit ut porta nec.</p>
+            </div>
+          </div>
+          <div class="team-member">
+            <img class="team-avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='42' height='42' viewBox='0 0 42 42'><rect width='42' height='42' fill='%23e67e22'/><circle cx='21' cy='15' r='7' fill='%23fff'/><path d='M8 42 C8 28, 34 28, 34 42 Z' fill='%23fff'/></svg>" alt="Member 2">
+            <div class="team-info">
+              <h4>Lorem Ipsum</h4>
+              <p>In ultricies pellentesque massa a porta. Aliquam ipsum enim, hendrerit ut porta nec.</p>
+            </div>
+          </div>
+          <div class="team-member">
+            <img class="team-avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='42' height='42' viewBox='0 0 42 42'><rect width='42' height='42' fill='%2327ae60'/><circle cx='21' cy='15' r='7' fill='%23fff'/><path d='M8 42 C8 28, 34 28, 34 42 Z' fill='%23fff'/></svg>" alt="Member 3">
+            <div class="team-info">
+              <h4>Lorem Ipsum</h4>
+              <p>In ultricies pellentesque massa a porta. Aliquam ipsum enim, hendrerit ut porta nec.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="col-block">
+        <h2 class="section-title"><span>27/7/365 Support</span></h2>
+        <p>In ultricies pellentesque massa a porta. Aliquam ipsum enim, hendrerit ut porta nec, ullamcorper et nulla. In eget mi dui, sit amet scelerisque nunc. Aenean augue arcu, convallis ac vulputate vitae, mollis non lectus. Donec hendrerit lacus ac massa ornare hendrerit sagittis lacus tempor.</p>
+        <a href="#" class="read-more">Read more</a>
+      </article>
+    </div>
+
+    <!-- Нижний ряд: Клиенты (SVG-иконки брендов) -->
+    <section>
+      <h2 class="section-title"><span>Our Clients</span></h2>
+      <div class="clients-grid">
+        <div class="client-logo">
+          <svg width="40" height="40" viewBox="0 0 40 40"><rect x="6" y="10" width="6" height="20" fill="#aaa"/><rect x="17" y="5" width="6" height="30" fill="#888"/><rect x="28" y="10" width="6" height="20" fill="#aaa"/></svg>
+        </div>
+        <div class="client-logo">
+          <svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" stroke="#999" stroke-width="4" fill="none"/><circle cx="20" cy="20" r="5" fill="#999"/></svg>
+        </div>
+        <div class="client-logo creative-studio">
+          <span>creative<strong>studio</strong></span>
+        </div>
+        <div class="client-logo">
+          <svg width="40" height="40" viewBox="0 0 40 40"><polygon points="20,5 35,32 5,32" fill="#999"/></svg>
+        </div>
+        <div class="client-logo">
+          <svg width="40" height="40" viewBox="0 0 40 40"><rect x="8" y="8" width="10" height="10" fill="#888"/><rect x="22" y="8" width="10" height="10" fill="#aaa"/><rect x="8" y="22" width="10" height="10" fill="#aaa"/><rect x="22" y="22" width="10" height="10" fill="#888"/></svg>
+        </div>
+        <div class="client-logo">
+          <svg width="40" height="40" viewBox="0 0 40 40"><path d="M10 25 Q20 5 30 25 T10 25" fill="none" stroke="#999" stroke-width="4"/></svg>
+        </div>
+        <div class="client-logo">
+          <svg width="40" height="40" viewBox="0 0 40 40"><polygon points="20,4 25,15 37,15 27,23 31,35 20,27 9,35 13,23 3,15 15,15" fill="#999"/></svg>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ПОДВАЛ -->
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <h3>Twitter Feed</h3>
+        <span class="tweet-date">23 oct</span>
+        <p>In ultricies pellentesque massa a porta. Aliquam ipsum enim, hendrerit ut porta nec, ullamcorper et nulla. In eget mi dui, sit amet scelerisque nunc. Aenean aug</p>
+      </div>
+
+      <div>
+        <h3>Sitemap</h3>
+        <div class="sitemap-grid">
+          <a href="#">Home</a>
+          <a href="#">Partners</a>
+          <a href="#">About</a>
+          <a href="#">Support</a>
+          <a href="#">Services</a>
+          <a href="#">Contact</a>
+        </div>
+      </div>
+
+      <div>
+        <h3>Social Networks</h3>
+        <div class="social-grid">
+          <a href="#" class="social-icon tw">t</a>
+          <a href="#" class="social-icon fb">f</a>
+          <a href="#" class="social-icon gp">g+</a>
+          <a href="#" class="social-icon vm">v</a>
+          <a href="#" class="social-icon yt">yt</a>
+          <a href="#" class="social-icon fl">fl</a>
+          <a href="#" class="social-icon ig">in</a>
+          <a href="#" class="social-icon rs">rs</a>
+        </div>
+      </div>
+
+      <div class="footer-brand">
+        <a href="#" class="logo">
 
 
 
