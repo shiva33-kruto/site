@@ -1,360 +1,196 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TRI-O — Minimalism</title>
-    <!-- Шрифт Montserrat для современного минималистичного вида -->
-    <link href="https://googleapis.com" rel="stylesheet">
-    <!-- Иконки FontAwesome -->
-    <link rel="stylesheet" href="https://cloudflare.com">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Montserrat', sans-serif;
-            color: #ffffff;
-            background-color: #111;
-            overflow-x: hidden;
-        }
-
-        /* Шапка сайта */
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            padding: 25px 60px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 100;
-            background: linear-gradient(to bottom, rgba(0,0,0,0.6), transparent);
-        }
-
-        .logo {
-            font-size: 20px;
-            font-weight: 700;
-            letter-spacing: 4px;
-            color: #fff;
-            text-decoration: none;
-        }
-
-        nav ul {
-            list-style: none;
-            display: flex;
-            gap: 30px;
-            align-items: center;
-        }
-
-        nav ul li a {
-            text-decoration: none;
-            color: #fff;
-            font-size: 11px;
-            font-weight: 600;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            transition: color 0.3s;
-        }
-
-        nav ul li a:hover {
-            color: #f7c331;
-        }
-
-        nav ul li a i {
-            font-size: 9px;
-            margin-left: 4px;
-        }
-
-        .header-icons {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            font-size: 14px;
-        }
-
-        .cart-icon {
-            position: relative;
-            cursor: pointer;
-        }
-
-        .cart-badge {
-            position: absolute;
-            top: -8px;
-            right: -10px;
-            background-color: #fff;
-            color: #111;
-            font-size: 9px;
-            font-weight: 700;
-            width: 15px;
-            height: 15px;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        /* Главный экран (Hero Section / Слайдер) */
-        .hero {
-            position: relative;
-            width: 100vw;
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            background-size: cover;
-            background-position: center;
-            transition: background-image 0.6s ease-in-out;
-        }
-
-        /* Темное наложение поверх фото, чтобы текст легко читался */
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(25, 25, 25, 0.55);
-            z-index: 1;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-            max-width: 800px;
-            padding: 0 20px;
-        }
-
-        .hero-title {
-            font-size: 64px;
-            font-weight: 700;
-            letter-spacing: 18px;
-            text-transform: uppercase;
-            margin-bottom: 20px;
-            margin-right: -18px; /* Компенсация letter-spacing для идеального центрирования */
-        }
-
-        .hero-subtitle {
-            font-size: 15px;
-            font-weight: 400;
-            line-height: 1.6;
-            color: #e0e0e0;
-            max-width: 560px;
-            margin: 0 auto 35px auto;
-        }
-
-        .btn-primary {
-            display: inline-block;
-            background-color: #f7c331;
-            color: #111111;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            text-decoration: none;
-            padding: 16px 34px;
-            border-radius: 2px;
-            transition: background-color 0.3s, transform 0.2s;
-            cursor: pointer;
-            border: none;
-        }
-
-        .btn-primary:hover {
-            background-color: #e5b01e;
-            transform: translateY(-2px);
-        }
-
-        /* Кнопки переключения слайдов по бокам */
-        .slider-arrow {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 45px;
-            height: 45px;
-            background-color: #ffffff;
-            color: #333333;
-            border: none;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            cursor: pointer;
-            z-index: 10;
-            font-size: 14px;
-            transition: background-color 0.3s, color 0.3s;
-        }
-
-        .slider-arrow:hover {
-            background-color: #f7c331;
-            color: #111;
-        }
-
-        .arrow-left {
-            left: 15px;
-        }
-
-        .arrow-right {
-            right: 15px;
-        }
-
-        /* Боковая плавающая панель инструментов справа */
-        .side-toolbar {
-            position: fixed;
-            right: 0;
-            top: 32%;
-            background-color: #ffffff;
-            color: #333333;
-            display: flex;
-            flex-direction: column;
-            z-index: 99;
-            box-shadow: -2px 2px 10px rgba(0,0,0,0.15);
-            border-top-left-radius: 3px;
-            border-bottom-left-radius: 3px;
-        }
-
-        .side-toolbar a {
-            padding: 12px 14px;
-            color: #333;
-            text-decoration: none;
-            font-size: 14px;
-            border-bottom: 1px solid #eee;
-            transition: background 0.2s;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .side-toolbar a:last-child {
-            border-bottom: none;
-        }
-
-        .side-toolbar a:hover {
-            background-color: #f5f5f5;
-            color: #f7c331;
-        }
-
-        /* Секция ниже (чтобы был полноценный лендинг при прокрутке) */
-        .about-section {
-            background-color: #ffffff;
-            color: #222222;
-            padding: 100px 60px;
-            text-align: center;
-        }
-
-        .about-section h2 {
-            font-size: 28px;
-            letter-spacing: 6px;
-            text-transform: uppercase;
-            margin-bottom: 20px;
-        }
-
-        .about-section p {
-            max-width: 650px;
-            margin: 0 auto 50px auto;
-            color: #666;
-            font-size: 14px;
-            line-height: 1.8;
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 40px;
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-
-        .feature-item i {
-            font-size: 28px;
-            color: #f7c331;
-            margin-bottom: 15px;
-        }
-
-        .feature-item h3 {
-            font-size: 14px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 10px;
-        }
-
-        .feature-item p {
-            font-size: 13px;
-            margin-bottom: 0;
-        }
-
-        footer {
-            background-color: #161616;
-            color: #777;
-            text-align: center;
-            padding: 30px;
-            font-size: 12px;
-            letter-spacing: 1px;
-        }
-
-        /* Адаптивность для телефонов */
-        @media (max-width: 900px) {
-            header {
-                padding: 20px 25px;
-            }
-            nav ul {
-                display: none;
-            }
-            .hero-title {
-                font-size: 34px;
-                letter-spacing: 8px;
-                margin-right: -8px;
-            }
-            .slider-arrow {
-                width: 35px;
-                height: 35px;
-            }
-            .side-toolbar {
-                display: none;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Whitesquare — CSS Grid</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- Навигация -->
-    <header>
-        <a href="#" class="logo">TRI-O</a>
-        <nav>
-            <ul>
-                <li><a href="#">Home <i class="fa-solid fa-chevron-down"></i></a></li>
-                <li><a href="#about">Pages <i class="fa-solid fa-chevron-down"></i></a></li>
-                <li><a href="#about">Shop <i class="fa-solid fa-chevron-down"></i></a></li>
-                <li><a href="#about">Blog <i class="fa-solid fa-chevron-down"></i></a></li>
-                <li><a href="#about">Portfolio <i class="fa-solid fa-chevron-down"></i></a></li>
-                <li><a href="#about">Elements <i class="fa-solid fa-chevron-down"></i></a></li>
-            </ul>
-        </nav>
-        <div class="header-icons">
-            <div class="cart-icon">
-                <i class="fa-solid fa-cart-shopping"></i>
-                <span class="cart-badge">2</span>
-            </div>
-            <i class="fa-solid fa-bars" style="cursor: pointer;"></i>
-        </div>
-    </header>
-
-    <!-- Боковая панель справа -->
-    <div class="side-toolbar">
-        <a href="#" title="Настройки"><i class="fa-solid fa-gear"></i></a>
-        <a href="#" title="Поддержка"><i class="fa-regular fa-life-ring"></i></a>
-        <a href="#" title="Купить"><i class="fa-solid fa-bag-shopping"></i></a>
+  <!-- ШАПКА САЙТА -->
+  <header class="container">
+    <div class="header-top">
+      <a href="#" class="logo">
+        <span class="logo-square"></span>whitesquare
+      </a>
+      <form class="search-form">
+        <input type="text" placeholder="Search">
+        <button type="submit">GO</button>
+      </form>
     </div>
 
-    <!-- Главный экран -->
-    <section class="hero" id="hero">
-        <button class="slider-arrow arrow-left" onclick="prevSlide()"><i class="fa-solid fa-chevron-left"></i></button>
-        
-        <div class="hero-content">
+    <nav>
+      <ul>
+        <li class="active"><a href="#">Home</a></li>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Services</a></li>
+        <li><a href="#">Partners</a></li>
+        <li><a href="#">Customers</a></li>
+        <li><a href="#">Projects</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ГЛАВНЫЙ БАННЕР -->
+  <section class="container">
+    <div class="hero">
+      <div class="hero-banner">
+        <h1>Fusce vitae nibh quis diam fermentum</h1>
+        <p>Etiam adipiscing ultricies commodo.</p>
+      </div>
+      <div class="hero-tabs">
+        <div class="tab-item active">
+          <span class="tab-num">1</span> LOREM IPSUM DOLOP
+        </div>
+        <div class="tab-item">
+          <span class="tab-num">2</span> ULTRICIES PELLENTESQUE
+        </div>
+        <div class="tab-item">
+          <span class="tab-num">3</span> ALIQUAM IPSUM
+        </div>
+        <div class="tab-item">
+          <span class="tab-num">4</span> NULLAM SED MAURIS UT
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ОСНОВНОЙ КОНТЕНТ -->
+  <main class="container">
+
+    <!-- Верхний ряд (2 колонки) -->
+    <div class="row-two-cols">
+      <article>
+        <h2 class="section-title"><span>About Whitesquare</span></h2>
+        <div class="card-horizontal">
+          <div class="placeholder-img"></div>
+          <div class="card-text">
+            <p>In ultricies pellentesque massa a porta. Aliquam ipsum enim, hendrerit ut porta nec, ullamcorper et nulla. In eget mi dui, sit amet scelerisque nunc. Aenean augue arcu, convallis ac vulputate vitae, mollis non lectus.</p>
+            <a href="#" class="read-more">Read more</a>
+          </div>
+        </div>
+      </article>
+
+      <article>
+        <h2 class="section-title"><span>A Word From Our CEO</span></h2>
+        <div class="card-horizontal">
+          <div class="placeholder-img"></div>
+          <div class="card-text">
+            <blockquote>“In ultricies pellentesque massa a porta. Aliquam ipsum enim, hendrerit ut porta nec, ullamcorper et nulla. In eget mi dui, sit amet scelerisque nunc. Aenean augue arcu, convallis ac vulputate vitae.”</blockquote>
+            <div class="author">Yane Naumoski, CEO</div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Средний ряд (3 колонки) -->
+    <div class="row-three-cols">
+      <article class="col-block">
+        <h2 class="section-title"><span>Services</span></h2>
+        <p>In ultricies pellentesque massa a porta. Aliquam ipsum enim, hendrerit ut porta nec, ullamcorper et nulla. In eget mi dui, sit amet scelerisque nunc. Aenean augue arcu, convallis ac vulputate vitae, mollis non lectus. Donec hendrerit lacus ac massa ornare hendrerit sagittis lacus tempor.</p>
+        <a href="#" class="read-more">Read more</a>
+      </article>
+
+      <article class="col-block">
+        <h2 class="section-title"><span>Our Teams</span></h2>
+        <div class="team-list">
+          <div class="team-member">
+            <div class="team-avatar"></div>
+            <div class="team-info">
+              <h4>Lorem Ipsum</h4>
+              <p>In ultricies pellentesque massa a porta. Aliquam ipsum enim, hendrerit ut porta nec.</p>
+            </div>
+          </div>
+          <div class="team-member">
+            <div class="team-avatar"></div>
+            <div class="team-info">
+              <h4>Lorem Ipsum</h4>
+              <p>In ultricies pellentesque massa a porta. Aliquam ipsum enim, hendrerit ut porta nec.</p>
+            </div>
+          </div>
+          <div class="team-member">
+            <div class="team-avatar"></div>
+            <div class="team-info">
+              <h4>Lorem Ipsum</h4>
+              <p>In ultricies pellentesque massa a porta. Aliquam ipsum enim, hendrerit ut porta nec.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="col-block">
+        <h2 class="section-title"><span>27/7/365 Support</span></h2>
+        <p>In ultricies pellentesque massa a porta. Aliquam ipsum enim, hendrerit ut porta nec, ullamcorper et nulla. In eget mi dui, sit amet scelerisque nunc. Aenean augue arcu, convallis ac vulputate vitae, mollis non lectus. Donec hendrerit lacus ac massa ornare hendrerit sagittis lacus tempor.</p>
+        <a href="#" class="read-more">Read more</a>
+      </article>
+    </div>
+
+    <!-- Нижний ряд: Клиенты -->
+    <section>
+      <h2 class="section-title"><span>Our Clients</span></h2>
+      <div class="clients-grid">
+        <div class="client-logo">CLIENT 1</div>
+        <div class="client-logo">CLIENT 2</div>
+        <div class="client-logo">CREATIVE STUDIO</div>
+        <div class="client-logo">CLIENT 4</div>
+        <div class="client-logo">CLIENT 5</div>
+        <div class="client-logo">CLIENT 6</div>
+        <div class="client-logo">CLIENT 7</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ПОДВАЛ -->
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <h3>Twitter Feed</h3>
+        <span class="tweet-date">23 oct</span>
+        <p>In ultricies pellentesque massa a porta. Aliquam ipsum enim, hendrerit ut porta nec, ullamcorper et nulla. In eget mi dui, sit amet scelerisque nunc. Aenean aug</p>
+      </div>
+
+      <div>
+        <h3>Sitemap</h3>
+        <div class="sitemap-grid">
+          <a href="#">Home</a>
+          <a href="#">Partners</a>
+          <a href="#">About</a>
+          <a href="#">Support</a>
+          <a href="#">Services</a>
+          <a href="#">Contact</a>
+        </div>
+      </div>
+
+      <div>
+        <h3>Social Networks</h3>
+        <div class="social-grid">
+          <a href="#" class="social-icon tw">t</a>
+          <a href="#" class="social-icon fb">f</a>
+          <a href="#" class="social-icon gp">g+</a>
+          <a href="#" class="social-icon vm">v</a>
+          <a href="#" class="social-icon yt">yt</a>
+          <a href="#" class="social-icon fl">fl</a>
+          <a href="#" class="social-icon ig">in</a>
+          <a href="#" class="social-icon rs">rs</a>
+        </div>
+      </div>
+
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <span class="logo-square"></span>whitesquare
+        </a>
+        <p class="copyright">Copyright © 2012 Whitesquare. A pcklab creation</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
+
 
 
 
